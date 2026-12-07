@@ -1,0 +1,311 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+}
+
+:root {
+    --font-roboto: Roboto, sans-serif;
+}
+
+.container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container-block {
+    width: 80%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (max-width: 1200px) {
+    .container-block {
+        width: 100%;
+    }
+}
+
+.header {
+    display: flex;
+    width: 100%;
+    padding: 20px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 35px;
+    color: #000;
+}
+
+.logo img{
+    width: 40px;
+}
+
+/* Mobile Hamburger Menu */
+
+.logoMobile {
+    display: none;
+    width: 100%;
+    justify-content: end;
+    align-items: center;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.logoMobile h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 35px;
+    color: #000;
+}
+
+.logoMobile img{
+    width: 40px;
+}
+
+.nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    font-family: Roboto, sans-serif;
+    text-transform: uppercase;
+}
+
+.nav nav ul{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.nav nav ul a{
+    color: #000;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.auth {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+}
+
+.hamburger{
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.hamburger-icon {
+    width: 100%;
+    padding: 0 20px;
+}
+
+.hamburger-icon svg {
+    cursor: pointer;
+}
+
+/* Main Styles */
+.main {
+    width: 100%;
+    height: 100%;
+}
+
+/* Banner Styles */
+.banner {
+    width: 100%;
+    height: 900px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('../img/banner.jpg');
+    border-bottom-right-radius: 100px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    background-color: #070603;
+}
+
+.banner-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+    background-color: rgba(0, 0, 0, .7);
+    color: #fff;
+    font-family: Roboto, sans-serif;
+    font-size: 20px;
+    border-bottom-right-radius: 100px;
+}
+
+.banner-text {
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    flex-direction: column;
+    gap: 20px;
+    width: 50%;
+    padding: 0 20px;
+}
+
+.banner-text button {
+    margin-top: 20px;
+}
+
+.banner-text-content {
+    line-height: 1.4;
+}
+
+.about {
+    display: flex;
+    margin: 2rem 0;
+}
+
+.about p {
+    flex: 3;
+    font-size: 20px;
+    font-family: var(--font-roboto);
+    margin-top: 2rem;
+}
+
+.about img {
+    width: 2000px;
+    height: 300px;
+    flex: 1;
+    margin-right: 2rem;
+    border-radius: 20px;
+}
+
+@media (max-width: 1000px) {
+    .auth, .nav,  .logo {
+        display: none;
+    }
+
+    .hamburger, .logoMobile {
+        display: flex;
+    }
+
+    .banner-text {
+        width: 80%;
+    }
+
+    .services {
+        padding: 20px;
+    }
+
+    .about {
+        padding: 20px;
+        flex-direction: column;
+    }
+
+    .about img {
+        width: 100%;
+        height: 20px !important;
+        flex: 0;
+        margin-right: auto;
+    }
+}
+
+#container-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+    font-family: var(--font-roboto);
+}
+
+#container-cards div {
+    height: 400px;
+    border-radius: 5px;
+    padding: 10px;
+    display: grid;
+    grid-template-rows: auto auto; 
+    align-content: center; 
+    justify-items: center;
+    font-size: 20px;
+}
+
+.grid {
+    background-color: #00000021;
+}
+
+.footer {
+    margin-top: 2rem;
+    background-color: #00000007;
+    width: 100%;
+    height: 200px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    font-family: var(--font-roboto);
+}
+
+/* Button Styles */
+
+.btn {
+    padding: 15px 30px;
+    border: none;
+    background-color: #f0f0f0;
+    color: #000;
+    cursor: pointer;
+    border-radius: 5px;
+    font-family: Roboto, sans-serif;
+}
+
+.btn-primary {
+    background-color: #0059ff;
+    color: #fff;
+    transition: 0.5s;
+}
+
+.btn-primary:hover{
+    background-color: #0041cc;
+    transition: 0.5s;
+}
+
+.btn-secondary {
+    background-color: #6c757d62;
+    color: #444444;
+    transition: 0.5s;
+}
+
+.btn-secondary:hover{
+    background-color: #6c757d;
+    color: #fff;
+    transition: 0.5s;
+}
+
+.btn-large {
+    padding: 15px 30px;
+    font-size: 15px;
+}

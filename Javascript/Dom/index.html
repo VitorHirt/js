@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next.js</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=menu" />
+</head>
+<body>
+    <div class="container">
+        <div class="container-block">
+            <header class="header">
+                <div class="logo">
+                    <img class="logoDoProjeto" src="img/nextjs.svg" alt="Logo" />
+                    <h1>
+                        Next.js
+                    </h1>
+                </div>
+                <div class="nav">
+                    <nav>
+                        <ul class="navigation">
+                            <li><a href="/">Products</a></li>
+                            <li><a href="#">Solutions</a></li>
+                            <li><a href="#">Docs</a></li>
+                            <li><a href="#">Resources</a></li>
+                            <li><a href="#">Pricing</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                <div class="auth">
+                    <a class="btn btn-primary" href="#">Sign in</a>
+                    <a class="btn btn-secondary" href="#">Log in</a>
+                </div>
+    
+                <div class="hamburger">
+                    <div class="hamburger-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="30px" width="30px" fill="gray"><path d="M3,18V16H21v2H3Zm0-5V11H21v2H3ZM3,8V6H21V8H3Z"/></svg>
+                    </div>
+                    <div class="logoMobile">
+                        <img src="img/nextjs.svg" alt="logo">
+                        <h1>
+                            Next.js
+                        </h1>
+                    </div>
+                </div>
+            </header>
+        
+            <main class="main">
+                <div class="banner">
+                    <div class="banner-content">
+                        <div class="banner-text">
+                            <div class="banner-text-content">
+                                <h1>Next.js 14 is here</h1>
+                                <p>
+                                    O Next.js é um framework React da Vercel focado em alta performance que oferece renderização híbrida (SSR/SSG), 
+                                    excelente SEO e roteamento intuitivo baseado em arquivos para criar aplicações web modernas.
+                                </p>
+                            </div>
+                            
+                            <button class="btn btn-primary btn-large" href="#">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="services">
+                    <script>
+                        fetch('./json/list.json')
+                            .then(resposta => resposta.json())
+                            .then(dados => {
+                                const container = document.getElementById('container-cards');
+    
+                                Object.values(dados).forEach(item => {
+                                    container.innerHTML += `
+                                        <div class="grid">
+                                            <div>
+                                                ${item.key}
+                                                ${item.svg}
+                                            </div>
+                                        </div>
+                                    `;
+                                });
+                            })
+                            .catch(erro => console.error('Erro ao carregar o JSON:', erro));
+                    </script>
+    
+                    <div id="container-cards"></div>
+                </div>
+                <div class="about">
+                    <img src="./img/ambient.jpg" alt="" />
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni iusto sint maiores provident excepturi expedita laborum corporis. Asperiores, aliquid! Incidunt magnam perferendis enim eaque repellendus animi modi natus adipisci nesciunt?
+                        Doloribus praesentium quaerat iste voluptatibus odit molestiae dignissimos nihil recusandae modi quo, sint unde corporis, voluptate dicta, laborum deserunt nemo natus nesciunt laudantium! Repellat, eius. Distinctio quo optio odit sint?
+                        Laboriosam, modi eveniet minus sequi veniam illum nostrum, dignissimos eaque earum fuga quisquam magni rerum! Nostrum aut veniam earum odio! Ex possimus voluptatibus voluptates, dolores dicta laboriosam vitae ratione! Blanditiis!
+                        Non voluptatem reiciendis deleniti quaerat cum. Culpa sequi nesciunt, repudiandae rerum nulla illo, odio tempore natus aliquid ipsum quos. Consectetur placeat commodi architecto rerum aut, suscipit possimus tenetur eligendi nihil.
+                        Mollitia, praesentium, unde consectetur iste error, voluptatibus culpa iusto exercitationem illo commodi ratione amet. Blanditiis ad unde cum debitis. Nisi labore quo tenetur cupiditate. Labore asperiores unde cupiditate velit minima?
+                        Magnam deleniti error fuga perspiciatis! Minima quaerat nam consectetur assumenda officia, possimus maxime. Ex laudantium eos cupiditate reiciendis assumenda suscipit nihil, aperiam provident doloribus maxime adipisci. Molestiae nostrum sed nemo.
+                        Libero saepe architecto, vel animi repellendus consectetur laboriosam, assumenda quos voluptatibus perspiciatis beatae voluptas voluptate nam corrupti, maxime veniam repudiandae. Voluptas, accusamus. A eos natus sequi ea repudiandae consectetur distinctio.
+                        Dicta, aut expedita! Ratione adipisci laborum esse facere pariatur tempore numquam laudantium debitis ullam optio, vel officiis itaque quia. Deserunt, dolorem unde illum vel itaque modi adipisci laborum corrupti impedit!
+                        Iste fuga eligendi neque, alias atque in quidem nam, est voluptas totam, nulla animi quibusdam accusamus vero aspernatur facere reiciendis voluptatem enim reprehenderit voluptates mollitia. Cupiditate architecto quidem amet explicabo?
+                        Animi, facilis quod sequi quas accusamus aliquam mollitia impedit nihil aliquid! Unde aut culpa saepe facilis earum, voluptas alias distinctio velit eos explicabo, repellendus quis! Aspernatur fugiat ut saepe blanditiis?
+                        Accusantium ut corrupti, ab, molestiae ullam quia, repellendus error reiciendis est eum corporis tempore? A in expedita quam? Quod maxime error accusamus ipsam reprehenderit adipisci aperiam minima praesentium alias veniam!
+                        Quod exercitationem minima expedita soluta, debitis reiciendis? Praesentium sequi eveniet consectetur fugit qui laborum quas perferendis ipsam perspiciatis eos? Quaerat corrupti odit ipsa blanditiis, veniam nostrum enim quo minima ea.
+                        Eius qui velit omnis odio deleniti nemo quo est, rerum inventore et soluta ipsum cum ullam repellat asperiores temporibus, quasi, repellendus beatae illum. Ad non autem asperiores numquam quae fugit!
+                        Dolores ab dignissimos eveniet accusantium adipisci, temporibus saepe quo sunt harum sed provident ipsa quia assumenda debitis dicta laudantium, vero natus commodi, omnis nemo mollitia. Facilis fuga maxime hic odio!
+                        Praesentium necessitatibus optio ratione omnis distinctio deserunt voluptatem assumenda dignissimos obcaecati a quisquam dicta consequatur debitis sit tempore, aperiam delectus qui recusandae mollitia quis. Expedita, unde dignissimos. Earum, a veniam.
+                        Enim dicta reprehenderit necessitatibus autem ex dolorem, cumque, facilis incidunt perspiciatis beatae consequuntur iure voluptates minima est hic molestiae distinctio tempora! Necessitatibus voluptates aperiam culpa voluptas exercitationem non provident tempore!
+                        Saepe porro quos dolorem quaerat sequi, eius commodi in illum ea fuga quisquam assumenda impedit accusamus voluptate facere ducimus dolores et! Fugiat aut, ad accusantium quod vitae natus a magnam.
+                        Aspernatur quibusdam sed iusto dolore! Vel minima debitis, animi laborum ipsam molestiae mollitia commodi necessitatibus. Voluptatem cum voluptas quod dicta vitae id ab, neque totam! Alias nulla modi doloremque nostrum!
+                        Earum accusamus, quae sapiente laborum quidem nesciunt adipisci saepe quod fuga blanditiis ut repudiandae, suscipit reprehenderit assumenda unde cumque optio fugiat aliquam voluptatem! Placeat reiciendis, iusto commodi perferendis maxime cum.
+                        Voluptate ipsum, perferendis beatae odit labore eaque, eum ullam voluptatem nulla obcaecati cupiditate dignissimos aliquam totam? Necessitatibus iste aperiam quisquam laborum eos assumenda quae saepe quos veniam. Laboriosam, fuga quidem.
+                    </p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    
+    <footer class="footer">
+        <div id="container-year"></div>
+    
+        <script>
+            const year = document.getElementById('container-year');
+            const anoAtual = new Date().getFullYear();
+            year.innerHTML += ` ${anoAtual}`;
+        </script>
+    </footer>
+</body>
+</html>
