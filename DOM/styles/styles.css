@@ -277,7 +277,6 @@
     margin-top: 80px;
     padding: 40px;
     border-radius: 40px;
-    height: 900px;
 }
 
 .features_box div {
@@ -291,7 +290,6 @@
     justify-content: center;
     align-items: center;
     width: 100%;
-    height: 100%; 
 }
 
 .graphic_gradient div {
@@ -349,6 +347,7 @@
     border-radius: 40px;
     background-color: rgba(255, 255, 255, 0.438);
     backdrop-filter: blur(10px);
+    overflow: hidden;
 }
 
 .graphic div:nth-child(1) {
@@ -426,7 +425,7 @@
     align-items: center;
     border-radius: 100%;
     background-color: #2c2c2c13;
-    cursor: pointer;
+    cursor: help;
 }
 
 .graphic div {
@@ -487,8 +486,13 @@
     flex-direction: column;
     border-radius: 20px;
     padding: 50px;
+    margin-bottom: 30px;
 }
 
+.dropOpen {
+    height: auto !important;
+    transition: 300ms ease-in-out linear !important;
+}
 
 .features_text_block div:nth-child(2) p {
     color: rgb(180, 180, 180);
@@ -1210,4 +1214,150 @@
     gap: 30px;
     align-items: center;
     flex-direction: row;
+}
+
+.drawer_flex {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+}
+
+.drawer_flex nav {
+    width: 300px;
+    height: 100%;
+    display: block;
+    position: fixed;
+    z-index: 1;
+    transform: translateX(-150rem);
+    transition: all 300ms ease-out;
+}
+
+.drawer_flex nav div {
+    padding: 20px;
+    width: 100%;
+    text-align: end;
+}
+
+.drawer_flex nav div i {
+    cursor: pointer;
+}
+
+.drawer_flex nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: center;
+}
+
+.hover_ellipsis:hover::before {
+    content: "Click para ver as informacoes do grafico" !important;
+    background-color: #101010c2 !important;
+    border-radius: 10px;
+    color: white !important;
+    padding: 10px !important;
+    font-weight: 500;
+    width: 200px;
+    line-height: 1.5;
+    font-size: 20px;
+    position: absolute;
+    right: 0;
+    margin-top: 140px;
+    margin-right: 20px;
+}
+
+#element_modal {
+    position: absolute;
+    left: 235px;
+    transition: all 300ms ease-out;
+    transform: translateX(100rem);
+    padding: 0;
+    margin-top: 35px;
+}
+
+.modal {
+    display: flex;
+    flex-direction: column;
+    background-color: #101010;
+    border-radius: 10px;
+    color: white;
+    padding: 20px !important;
+    width: 250px !important;
+    margin-top: 20px;
+}
+
+.modal h3 {
+    transform: translateX(0) !important;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.modal button {
+    padding: 7px;
+    border: none;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.overlay_drawer {
+    background-color: rgba(0, 0, 0, 0.651);
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: none;
+    transition: all 300ms ease-out 
+}
+
+.drop_shadow div div:nth-child(1) {
+    flex: 0 !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.drop_shadow div div:nth-child(1) i {
+    font-size: 25px;
+}
+
+.drop_shadow div div:nth-child(2) { 
+    background-color: transparent !important;
+    margin: 20px 0;
+    padding: 0 !important;
+}
+
+.drop_shadow_p {
+    height: 0;
+    overflow: hidden;
+    transition: 300ms ease-in-out linear;
+}
+
+
+@media (max-width: 500px) {
+    .drawer_flex nav {
+        width: 100%;
+    }
+}
+
+.active {
+    display: block;
+    transform: translateX(0) !important;
+    transition: all 300ms ease-out;
+}
+
+.active_nav {
+    transform: translateX(0) !important;
+    transition: all 300ms ease-out;
+}
+
+.active_overlay_drawer {
+    display: block !important;
+    transition: all 300ms ease-out;
 }

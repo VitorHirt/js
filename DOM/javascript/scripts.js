@@ -129,3 +129,83 @@ new Chart(ctx3, {
     responsive: true,
   }
 });
+
+const mobile = window.document.getElementById('mobile');
+
+mobile.addEventListener('click', function () {
+  const drawer_flex = window.document.getElementById('drawer_flex');
+  const active_nav = window.document.getElementById('nav_drawer');
+  const overlay_drawer = window.document.getElementById('overlay_drawer');
+  
+  drawer_flex.classList.toggle('active');
+  active_nav.classList.toggle('active_nav');
+  overlay_drawer.classList.toggle('active_overlay_drawer');
+});
+
+const close_drawer = window.document.getElementById('close_drawer');
+
+close_drawer.addEventListener('click', function() {
+  const drawer_flex = window.document.getElementById('drawer_flex');
+  const active_nav = window.document.getElementById('nav_drawer');
+  const overlay_drawer = window.document.getElementById('overlay_drawer');
+
+  drawer_flex.classList.toggle('active');
+  active_nav.classList.toggle('active_nav');
+  overlay_drawer.classList.toggle('active_overlay_drawer');
+});
+
+const overlay_drawer = window.document.getElementById('overlay_drawer');
+
+overlay_drawer.addEventListener('click', function() {
+  const drawer_flex = window.document.getElementById('drawer_flex');
+  const active_nav = window.document.getElementById('nav_drawer');
+  const overlay_drawer = window.document.getElementById('overlay_drawer');
+
+  drawer_flex.classList.toggle('active');
+  active_nav.classList.toggle('active_nav');
+  overlay_drawer.classList.toggle('active_overlay_drawer');
+});
+
+const element_modal = window.document.getElementById('element_modal');
+
+const newDiv = document.createElement("div");
+newDiv.classList.add("modal");
+
+newDiv.innerHTML = `
+  <h3>Informações do Gráfico</h3>
+  <p>Gráficos indisponíveis</p>
+  <button type="button">Filter</button>
+`;
+
+element_modal.appendChild(newDiv);
+
+const hover_ellipsis = window.document.querySelector('.hover_ellipsis');
+
+hover_ellipsis?.addEventListener('click', (event) => {
+  event.stopPropagation(); // evita que este clique dispare o listener do document
+  element_modal?.classList.toggle('active');
+});
+
+document.addEventListener('click', (event) => {
+  if (!element_modal || !element_modal.classList.contains('active')) return;
+
+  const clicouNoModal = element_modal.contains(event.target);
+  const clicouNoBotao = hover_ellipsis?.contains(event.target);
+
+  if (!clicouNoModal && !clicouNoBotao) {
+    element_modal.classList.toggle('active');
+  }
+});
+
+const drop_shadow_id = window.document.querySelectorAll('.drop_shadow_id');
+const drop_shadow_p = window.document.querySelectorAll('.drop_shadow_p');
+
+document.addEventListener('click', (e) => {
+  const trigger = e.target.closest('.drop_shadow_id');
+  if (!trigger) return;
+
+  const card =  trigger.parentElement;
+  const targetP = card?.querySelector('.drop_shadow_p');
+
+  targetP?.classList.toggle('dropOpen');
+});
