@@ -209,3 +209,52 @@ document.addEventListener('click', (e) => {
 
   targetP?.classList.toggle('dropOpen');
 });
+
+
+const block = document.querySelector(".grid_block");
+const getCards = () => Array.from(block.querySelectorAll(".grid1, .grid2, .grid3"));
+const [prevBtn, nextBtn] = document.querySelectorAll(".value_grid > div:last-child button");
+
+const slotClasses = ["grid1", "grid2", "grid3"];
+
+function rotateCarousel(direction) {
+    const cardsBefore = getCards();
+    const firstRects = new Map(cardsBefore.map(card => [card, card.getBoundingClientRect()]));
+
+    if (direction === "next") {
+        const lastCard = cardsBefore[cardsBefore.length - 1];
+        block.insertBefore(lastCard, cardsBefore[0]);
+    } else {
+        const firstCard = cardsBefore[0];
+        const lastCard = cardsBefore[cardsBefore.length - 1];
+        block.insertBefore(firstCard, lastCard.nextSibling);
+    }
+
+    const cardsAfter = getCards();
+    cardsAfter.forEach((card, i) => {
+        card.classList.remove("grid1", "grid2", "grid3");
+        card.classList.add(slotClasses[i]);
+    });
+
+    cardsAfter.forEach(card => {
+        const first = firstRects.get(card);
+        const last = card.getBoundingClientRect();
+        if (!first) return;
+
+        const dx = first.left - last.left;
+        const dy = first.top - last.top;
+
+        card.style.transition = "none";
+        card.style.translate = `${dx}px ${dy}px`;
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                card.style.transition = "translate 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+                card.style.translate = "0px 0px";
+            });
+        });
+    });
+}
+
+nextBtn.addEventListener("click", () => rotateCarousel("next"));
+prevBtn.addEventListener("click", () => rotateCarousel("prev"));

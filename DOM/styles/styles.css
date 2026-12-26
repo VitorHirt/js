@@ -29,7 +29,7 @@
     align-items: center;
     padding: 20px;
     font-family: var(--font-family02);
-    z-index: 1;
+    z-index: 10;
 }
 
 .main_header nav {
@@ -561,6 +561,7 @@
     width: 90%;
     height: 500px;
     padding: 20px;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
 }
 
 .grid1 div, .grid2 div, .grid3 div {
@@ -594,6 +595,24 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.grid_block {
+    position: relative;
+}
+
+.grid1, .grid2, .grid3 {
+    position: relative;
+    z-index: 1;
+}
+
+.position_left,
+.position_right {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    pointer-events: none;
 }
 
 .value_grid button {
@@ -1361,3 +1380,4 @@
     display: block !important;
     transition: all 300ms ease-out;
 }
+
